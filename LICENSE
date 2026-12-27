@@ -1,0 +1,23 @@
+# Proprietary Source-Available License Notice
+
+Copyright © 2025–2026 Nobody Production. All rights reserved.
+
+The source code and documentation in this repository are made available for review and evaluation only. Public access to the repository does not place the software in the public domain and does not grant an open-source license.
+
+Except where Nobody Production provides separate written permission, you may not:
+
+- copy or redistribute the software or substantial portions of it;
+- modify, publish, sublicense, sell, rent, host, or commercially exploit the software;
+- create or distribute derivative works;
+- remove copyright, attribution, trademark, or proprietary notices;
+- use the software or documentation to provide a competing hosted or distributed product.
+
+You may clone and run the software solely for personal evaluation, security research conducted in good faith, or consideration of a commercial relationship with Nobody Production. Any broader use requires a separate written license.
+
+The software is provided “as is,” without warranties or conditions of any kind, express or implied, including merchantability, fitness for a particular purpose, title, and non-infringement. To the maximum extent permitted by applicable law, Nobody Production will not be liable for claims, damages, or other liability arising from the software or its use.
+
+Nothing in this notice grants rights to the names, trademarks, brands, or logos of Nobody Production or Nobodyworld.
+
+For commercial licensing or other permissions, contact the copyright holder.
+
+For security reports, use GitHub Private Vulnerability Reporting through the repository Security tab. Do not disclose vulnerability details in a public issue.

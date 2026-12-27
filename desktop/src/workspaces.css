@@ -1,0 +1,507 @@
+/* Handoff workspace owns its layout and form styling here. */
+.handoff-workspace {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.handoff-workspace__heading h2,
+.handoff-panel h3 {
+  margin: 0;
+  color: var(--app-text);
+}
+
+.handoff-workspace__heading h2 {
+  font-size: clamp(1.55rem, 5vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.handoff-workspace__heading p,
+.handoff-panel__heading p,
+.handoff-recipe-card p,
+.handoff-workspace__footnote {
+  color: var(--app-muted);
+}
+
+.handoff-workspace__heading p,
+.handoff-panel__heading p {
+  margin: 0.45rem 0 0;
+}
+
+.handoff-panel {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--app-border);
+  border-radius: 0.85rem;
+  background: var(--app-surface);
+}
+
+.handoff-panel__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.handoff-split,
+.handoff-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.handoff-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.handoff-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.handoff-panel label,
+.handoff-recipe-editor label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.handoff-panel input,
+.handoff-panel textarea,
+.handoff-panel select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--app-border);
+  border-radius: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--app-surface-raised);
+  color: var(--app-text);
+  font: inherit;
+}
+
+.handoff-panel textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.handoff-panel input:focus,
+.handoff-panel textarea:focus,
+.handoff-panel select:focus {
+  outline: none;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 20%, transparent);
+}
+
+.handoff-panel small,
+.handoff-panel .field-optional {
+  color: var(--app-muted);
+  font-weight: 500;
+}
+
+.handoff-recipe-list,
+.handoff-receipts {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.handoff-recipe-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  background: var(--app-surface-raised);
+}
+
+.handoff-recipe-card p {
+  margin: 0.3rem 0;
+}
+
+.handoff-recipe-card__actions,
+.handoff-catalog-selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.handoff-recipe-editor {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.handoff-scope-fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem 1.25rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+}
+
+.handoff-scope-fieldset legend {
+  padding: 0 0.35rem;
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+.handoff-scope-fieldset .checkbox-field,
+.handoff-catalog-selection .checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.handoff-scope-fieldset input[type="checkbox"],
+.handoff-catalog-selection input[type="checkbox"] {
+  width: auto;
+}
+
+.handoff-receipt {
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  background: var(--app-surface-raised);
+  padding: 0.85rem;
+}
+
+.handoff-receipt summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+.handoff-receipt dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.handoff-receipt dl div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.3fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.handoff-receipt dt {
+  color: var(--app-muted);
+}
+
+.handoff-receipt dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.handoff-workspace__footnote {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .handoff-split,
+  .handoff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .handoff-panel__heading,
+  .handoff-recipe-card,
+  .handoff-receipt summary {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .handoff-recipe-card__actions {
+    width: 100%;
+  }
+}
+
+
+/* Composer workspace owns component/template layout here. */
+.composer-workspace {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.composer-workspace__heading h2,
+.composer-panel h3,
+.composer-panel h4 {
+  margin: 0;
+  color: var(--app-text);
+}
+
+.composer-workspace__heading h2 {
+  font-size: clamp(1.55rem, 5vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.composer-workspace__heading p,
+.composer-panel__heading p {
+  margin: 0.45rem 0 0;
+  color: var(--app-muted);
+}
+
+.composer-panel {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--app-border);
+  border-radius: 0.85rem;
+  background: var(--app-surface);
+}
+
+.composer-panel__heading,
+.composer-record-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.composer-form,
+.composer-record-list,
+.composer-component-picker {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.composer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.composer-panel label,
+.composer-form label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.composer-panel input,
+.composer-panel textarea,
+.composer-panel select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--app-border);
+  border-radius: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--app-surface-raised);
+  color: var(--app-text);
+  font: inherit;
+}
+
+.composer-panel input:focus,
+.composer-panel textarea:focus,
+.composer-panel select:focus {
+  outline: none;
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 20%, transparent);
+}
+
+.composer-panel small,
+.composer-panel .field-optional {
+  display: block;
+  color: var(--app-muted);
+  font-weight: 500;
+}
+
+.composer-record-card,
+.composer-component-row {
+  padding: 0.85rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  background: var(--app-surface-raised);
+}
+
+.composer-record-card > div:first-child {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.composer-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.composer-component-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.composer-component-row > .checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.composer-component-row input[type="checkbox"],
+.composer-component-controls input[type="checkbox"] {
+  width: auto;
+}
+
+.composer-component-controls {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) repeat(2, minmax(7rem, 10rem));
+  gap: 0.75rem;
+  align-items: end;
+  padding-left: 1.75rem;
+}
+
+.composer-component-controls .checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+}
+
+@media (max-width: 760px) {
+  .composer-grid,
+  .composer-component-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-panel__heading,
+  .composer-record-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .composer-component-controls {
+    padding-left: 0;
+  }
+}
+
+
+.compiler-session-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  color: var(--app-muted);
+  font-size: 0.82rem;
+}
+
+.compiler-entry-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.compiler-entry {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  background: var(--app-surface-raised);
+}
+
+.compiler-entry__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.compiler-entry__heading .checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.compiler-entry__heading input[type="checkbox"] {
+  width: auto;
+}
+
+.compiler-entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.compiler-settings {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.5fr) minmax(12rem, 1fr) minmax(14rem, 1fr);
+  align-items: end;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+}
+
+.compiler-settings legend {
+  padding: 0 0.35rem;
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+.compiler-settings .checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+}
+
+.compiler-settings input[type="checkbox"] {
+  width: auto;
+}
+
+@media (max-width: 760px) {
+  .compiler-entry__heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .compiler-settings {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.capture-inbox-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.capture-inbox-card {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.9rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  background: var(--app-surface-raised);
+}
+
+.capture-inbox-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  color: var(--app-muted);
+  font-size: 0.82rem;
+}
+
+.capture-inbox-card__meta strong {
+  color: var(--app-text);
+}
+
+.capture-inbox-note {
+  padding: 0.75rem;
+  border-left: 3px solid var(--app-accent);
+  background: color-mix(in srgb, var(--app-accent) 7%, var(--app-surface));
+}
+
+.capture-inbox-note p {
+  margin: 0.3rem 0 0;
+  white-space: pre-wrap;
+  color: var(--app-text);
+}

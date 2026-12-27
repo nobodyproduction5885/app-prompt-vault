@@ -1,0 +1,33 @@
+const Database = require('better-sqlite3');
+const fs = require('fs');
+
+const db = new Database('./tests/data/prompt-vault.db', { readonly: true, fileMustExist: true });
+
+console.log('FileSize:', fs.statSync('./tests/data/prompt-vault.db').size);
+
+const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all();
+console.log('Tables:', JSON.stringify(tables));
+
+try {
+    const cnt = db.prepare('SELECT COUNT(*) as c FROM prompts').get();
+    console.log('prompts count:', cnt);
+} catch (e) {
+    console.log('prompts query failed:', e.message);
+}
+
+try {
+    const cntv = db.prepare('SELECT COUNT(*) as c FROM prompt_versions').get();
+    console.log('prompt_versions count:', cntv);
+} catch (e) {
+    console.log('prompt_versions query failed:', e.message);
+}
+
+try {
+    const cntt = db.prepare('SELECT COUNT(*) as c FROM tags').get();
+    console.log('tags count:', cntt);
+} catch (e) {
+    console.log('tags query failed:', e.message);
+}
+
+db.close();
+

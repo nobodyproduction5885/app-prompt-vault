@@ -1,0 +1,44 @@
+.prompt-autocomplete { display: grid; gap: 0.5rem; min-width: 0; }
+.prompt-autocomplete__field { position: relative; min-width: 0; }
+.prompt-autocomplete__field textarea,
+.prompt-autocomplete__mirror {
+  font: inherit;
+  line-height: 1.5;
+  letter-spacing: normal;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  box-sizing: border-box;
+  scrollbar-gutter: stable;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+}
+.prompt-autocomplete__field textarea { display: block; resize: vertical; width: 100%; }
+.prompt-autocomplete__mirror {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  border-radius: 0.75rem;
+}
+.prompt-autocomplete__spacer { color: transparent; }
+.prompt-autocomplete__ghost { color: var(--app-muted); font-style: italic; }
+.prompt-autocomplete__suggestion {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+  padding: 0.65rem; border: 1px dashed var(--app-border); border-radius: 0.65rem;
+}
+.prompt-autocomplete__suggestion details { flex-basis: 100%; }
+.prompt-autocomplete__suggestion details p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt-autocomplete summary { cursor: pointer; }
+.prompt-autocomplete code { display: block; overflow-wrap: anywhere; font-size: 0.75rem; }
+.prompt-autocomplete__history { font-size: 0.8rem; color: var(--app-muted); }
+.prompt-autocomplete__history li { margin-block: 0.7rem; }
+.prompt-autocomplete__history small { display: block; }
+.prompt-autocomplete__library,
+.prompt-autocomplete__author,
+.prompt-autocomplete__slots { min-width: 0; }
+.prompt-autocomplete__author,
+.prompt-autocomplete__slots { display: grid; gap: 0.65rem; margin-block: 0.75rem; border: 1px solid var(--app-border); border-radius: 0.65rem; }
+.prompt-autocomplete pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.prompt-autocomplete__library li { margin-block: 0.65rem; }
+.prompt-autocomplete__library small { display: block; }
+.prompt-autocomplete details label { margin-block: 0.5rem; }
+.prompt-autocomplete button { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }

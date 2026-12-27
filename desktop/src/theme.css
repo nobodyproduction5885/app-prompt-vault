@@ -1,0 +1,45 @@
+/* Theme tokens and primary action colors are owned here.
+ * Layout/surface cleanup belongs elsewhere; product workspaces have their own stylesheet.
+ */
+:root {
+  --app-canvas: #0b1020;
+  --app-surface: #111827;
+  --app-surface-raised: #172033;
+  --app-border: rgba(148, 163, 184, 0.18);
+  --app-muted: #94a3b8;
+  --app-text: #f8fafc;
+  --app-accent: #38bdf8;
+  --app-accent-strong: #0ea5e9;
+  --app-accent-foreground: #082f49;
+}
+
+[data-theme="light"] {
+  --app-canvas: #f8fafc;
+  --app-surface: #ffffff;
+  --app-surface-raised: #f1f5f9;
+  --app-border: rgba(15, 23, 42, 0.12);
+  --app-muted: #64748b;
+  --app-text: #0f172a;
+  --app-accent: #0369a1;
+  --app-accent-strong: #075985;
+  --app-accent-foreground: #f8fafc;
+}
+
+.primary-action,
+.prompt-form button[type="submit"],
+.data-actions button:first-child,
+.handoff-panel button:not(.secondary-action):not(.text-button),
+.composer-panel button:not(.secondary-action):not(.text-button) {
+  background: var(--app-accent);
+  color: var(--app-accent-foreground);
+}
+
+.primary-action:hover,
+.prompt-form button[type="submit"]:hover,
+.data-actions button:first-child:hover,
+.handoff-panel button:not(.secondary-action):not(.text-button):hover,
+.composer-panel button:not(.secondary-action):not(.text-button):hover {
+  background: var(--app-accent-strong);
+  color: var(--app-accent-foreground);
+}
+
