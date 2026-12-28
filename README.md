@@ -1,27 +1,34 @@
 # Prompt Vault
 
-Organize prompts in a local collection for later reuse.
+**Application** · Source under review
 
-## Source overview
+Organize reusable prompts locally. Private organization bundle imports are disabled.
 
-The workspace includes `src/`, `src-tauri/`, `tests/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json`, `src-tauri/Cargo.toml` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`tests/auth.test.ts`](tests/auth.test.ts).
 
-Private organization bundle imports are disabled. Keep real prompts and vault databases outside this checkout.
+Use a disposable collection with a fictional prompt. Export and restore it, compare the resulting text and check plugin notifications separately. Review the specific evaluation terms.
 
-## Local data
+## Scope and data
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+Keep real prompts outside the checkout. Plugin events for restore are incomplete. Review the project-specific evaluation terms before use.
 
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-## Source checks
+## Check the source
 
-- Install dependencies with npm ci --ignore-scripts and run npm run build.
-- Check Rust with cargo check --locked --manifest-path src-tauri/Cargo.toml after preparing any desktop resources. This does not produce an installer.
+Use Node 24.18 or a compatible later 24.x release and `pnpm@12.11.2`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run build
+```
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
