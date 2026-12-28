@@ -30,4 +30,8 @@ jobs:
       - run: pnpm rebuild better-sqlite3 esbuild
       - run: pnpm run build
       - run: pnpm run desktop:build
+      - run: cargo test --locked --manifest-path tests/native/Cargo.toml
+      - run: cargo build --locked --manifest-path tests/native/Cargo.toml
       - run: pnpm test
+        env:
+          PROMPT_VAULT_COMPILER_PROBE: ${{ github.workspace }}/tests/native/target/debug/compiler-store-probe

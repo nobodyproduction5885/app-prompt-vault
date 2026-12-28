@@ -1,0 +1,18 @@
+# Exercise the production storage module without linking the desktop shell.
+[package]
+name = "compiler-store-probe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "compiler-store-probe"
+path = "compiler_store_probe.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
