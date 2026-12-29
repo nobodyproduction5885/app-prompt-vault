@@ -15,7 +15,7 @@ thiserror = "1.0"
 
 [target.'cfg(not(windows))'.dependencies]
 aes-gcm = "0.10"
-keyring = "2.3"
+keyring = { version = "4.2.0", default-features = false, features = ["v1"] }
 rand = "0.8"
 
 [target.'cfg(windows)'.dependencies]

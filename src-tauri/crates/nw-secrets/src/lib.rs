@@ -31,34 +31,39 @@ pub enum SecretError {
 pub type Result<T> = std::result::Result<T, SecretError>;
 
 #[cfg(not(windows))]
-fn get_or_create_master_key() -> Result<[u8; 32]> {
-    const SERVICE: &str = "nobodyworld";
-    const ACCOUNT: &str = "nw-secrets-master-key";
+fn master_key(allow_creation: bool) -> Result<[u8; 32]> {
+    // Preserve the original keychain identity across owner and dependency changes.
+    let entry = keyring::Entry::new("nobodyworld", "nw-secrets-master-key")
+        .map_err(|_| SecretError::Platform("keyring unavailable".into()))?;
+    resolve_key(entry.get_password(), allow_creation, |value| {
+        entry.set_password(value)
+    })
+}
 
-    let entry = keyring::Entry::new(SERVICE, ACCOUNT)
-        .map_err(|error| SecretError::Platform(format!("keyring init failed: {error}")))?;
-
-    if let Ok(existing) = entry.get_password() {
-        let decoded = general_purpose::STANDARD
-            .decode(existing)
-            .map_err(|_| SecretError::InvalidBase64)?;
-        if decoded.len() != 32 {
-            return Err(SecretError::Platform(
-                "stored master key has invalid length".to_string(),
-            ));
+#[cfg(not(windows))]
+fn resolve_key(
+    existing: keyring::Result<String>,
+    allow_creation: bool,
+    store: impl FnOnce(&str) -> keyring::Result<()>,
+) -> Result<[u8; 32]> {
+    match existing {
+        Ok(encoded) => general_purpose::STANDARD
+            .decode(encoded)
+            .map_err(|_| SecretError::InvalidBase64)?
+            .try_into()
+            .map_err(|_| SecretError::Platform("stored master key has invalid length".into())),
+        Err(keyring::Error::NoEntry) if allow_creation => {
+            let mut key = [0u8; 32];
+            rand::rngs::OsRng
+                .try_fill_bytes(&mut key)
+                .map_err(|_| SecretError::Platform("key generation failed".into()))?;
+            store(&general_purpose::STANDARD.encode(key))
+                .map_err(|_| SecretError::Platform("keyring write failed".into()))?;
+            Ok(key)
         }
-        let mut key = [0u8; 32];
-        key.copy_from_slice(&decoded);
-        return Ok(key);
+        // Never replace a key on a read error or create one while decrypting.
+        Err(_) => Err(SecretError::Platform("keyring read failed".into())),
     }
-
-    let mut key = [0u8; 32];
-    rand::rngs::OsRng.fill_bytes(&mut key);
-    let encoded = general_purpose::STANDARD.encode(key);
-    entry
-        .set_password(&encoded)
-        .map_err(|error| SecretError::Platform(format!("keyring set failed: {error}")))?;
-    Ok(key)
 }
 
 pub fn encrypt_bytes(plaintext: &[u8]) -> Result<Vec<u8>> {
@@ -96,7 +101,7 @@ pub fn encrypt_bytes(plaintext: &[u8]) -> Result<Vec<u8>> {
             use aes_gcm::aead::{Aead, Payload};
             use aes_gcm::{Aes256Gcm, KeyInit};
 
-            let key = get_or_create_master_key()?;
+            let key = master_key(true)?;
             let cipher = Aes256Gcm::new_from_slice(&key)
                 .map_err(|error| SecretError::Platform(format!("cipher init failed: {error}")))?;
 
@@ -160,7 +165,7 @@ pub fn decrypt_bytes(ciphertext: &[u8]) -> Result<Vec<u8>> {
                 return Err(SecretError::Platform("ciphertext too short".to_string()));
             }
             let (nonce, body) = ciphertext.split_at(12);
-            let key = get_or_create_master_key()?;
+            let key = master_key(false)?;
             let cipher = Aes256Gcm::new_from_slice(&key)
                 .map_err(|error| SecretError::Platform(format!("cipher init failed: {error}")))?;
 
@@ -212,5 +217,48 @@ mod tests {
         assert_ne!(ciphertext, original);
         let decrypted = decrypt_from_base64(&ciphertext).expect("decrypt failed");
         assert_eq!(decrypted, original);
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn unreadable_entries_and_missing_decryption_keys_never_write() {
+        for (read, create) in [
+            (Err(keyring::Error::NoEntry), false),
+            (Err(keyring::Error::NoDefaultStore), true),
+            (Ok("not base64".to_string()), true),
+            (Ok(general_purpose::STANDARD.encode([1; 31])), true),
+        ] {
+            assert!(resolve_key(read, create, |_| panic!("unexpected write")).is_err());
+        }
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn key_creation_requires_a_confirmed_save_and_reuses_the_same_bytes() {
+        let mut saved = String::new();
+        let key = resolve_key(Err(keyring::Error::NoEntry), true, |encoded| {
+            saved = encoded.to_owned();
+            Ok(())
+        })
+        .unwrap();
+        let loaded = resolve_key(Ok(saved), false, |_| panic!("unexpected write")).unwrap();
+        assert!(key == loaded);
+        let failed = resolve_key(Err(keyring::Error::NoEntry), true, |_| {
+            Err(keyring::Error::NoDefaultStore)
+        });
+        assert!(failed.is_err());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    #[ignore = "requires a disposable Secret Service session with a seeded fixture"]
+    fn reads_previous_secret_service_attributes() {
+        // This test only reads a dedicated synthetic fixture.
+        let fixture = keyring::Entry::new("vault-ci-fixture", "synthetic-user").unwrap();
+        let key = resolve_key(fixture.get_password(), false, |_| {
+            panic!("unexpected write")
+        })
+        .expect("fixture must be readable using the original service and username");
+        assert!(key == [42u8; 32]);
     }
 }
