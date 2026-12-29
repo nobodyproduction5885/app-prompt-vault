@@ -80,8 +80,8 @@ Expected commit (unverified): abcdef1234567
 ## Recipe instructions
 Work only inside this explicit change boundary: Only the parser guard and its focused tests.
 Read current target-repository guidance before editing.
-When this task materially authors or revises PowerShell, first resolve and verify the current Nobodyworld/demo-command-tools guidance commit.
-Read CHAT-HANDOFF.md and COMMANDS.md from that exact guidance commit before writing substantial PowerShell.
+When this task materially authors or revises PowerShell, first resolve and verify the current PowerShell guidance commit approved by the target project.
+Read CHAT-HANDOFF.md and COMMANDS.md from that exact guidance commit before writing substantial PowerShell. If the project does not specify a toolkit, follow its local instructions.
 Do not embed a cached toolkit manual, invent toolkit commands, or treat a same-named local module as verified guidance.
 Use focused tests while iterating; batch broader validation when the change boundary is coherent or risk warrants it.
 Validation emphasis: Parser unit tests and typecheck.
@@ -126,8 +126,8 @@ Project: synthetic-repo
 
 ## Recipe instructions
 Verify the exact current target and identify the code/artifact under test before reporting results.
-When this task materially authors or revises PowerShell, first resolve and verify the current Nobodyworld/demo-command-tools guidance commit.
-Read CHAT-HANDOFF.md and COMMANDS.md from that exact guidance commit before writing substantial PowerShell.
+When this task materially authors or revises PowerShell, first resolve and verify the current PowerShell guidance commit approved by the target project.
+Read CHAT-HANDOFF.md and COMMANDS.md from that exact guidance commit before writing substantial PowerShell. If the project does not specify a toolkit, follow its local instructions.
 Do not embed a cached toolkit manual, invent toolkit commands, or treat a same-named local module as verified guidance.
 Run only the checks needed for this verification boundary: Repository audit, focused unit tests, and a browser smoke check.
 Build/test tools may create ordinary ignored or disposable generated artifacts; that is permitted when required by the checks.
@@ -218,7 +218,7 @@ describe("starter handoff recipes", () => {
         (candidate) => candidate.id === id,
       );
       expect(recipe?.template).toContain(
-        "resolve and verify the current Nobodyworld/demo-command-tools guidance commit",
+        "resolve and verify the current PowerShell guidance commit approved by the target project",
       );
       expect(recipe?.template).toContain("CHAT-HANDOFF.md");
       expect(recipe?.template).toContain("COMMANDS.md");
