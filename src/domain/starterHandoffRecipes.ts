@@ -1,8 +1,8 @@
 import type { HandoffRecipe } from "./handoff.js";
 
 const toolkitBoundary = [
-  "When this task materially authors or revises PowerShell, first resolve and verify the current Nobodyworld/demo-command-tools guidance commit.",
-  "Read CHAT-HANDOFF.md and COMMANDS.md from that exact guidance commit before writing substantial PowerShell.",
+  "When this task materially authors or revises PowerShell, first resolve and verify the current PowerShell guidance commit approved by the target project.",
+  "Read CHAT-HANDOFF.md and COMMANDS.md from that exact guidance commit before writing substantial PowerShell. If the project does not specify a toolkit, follow its local instructions.",
   "Do not embed a cached toolkit manual, invent toolkit commands, or treat a same-named local module as verified guidance.",
 ].join("\n");
 

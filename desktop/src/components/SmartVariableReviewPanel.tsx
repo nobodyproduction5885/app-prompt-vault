@@ -137,7 +137,7 @@ export function SmartVariableReviewPanel({ body, onApply, onClose }: Props): Rea
     <div className="smart-variable-review__add">
       <input type="text" aria-label="Additional repository display name"
         value={repoInput} onChange={(event) => setRepoInput(event.target.value)}
-        placeholder="Nobodyworld/app-prompt-vault" data-feedback-private data-feedback-redact />
+        placeholder="nobodyproduction5885/app-prompt-vault" data-feedback-private data-feedback-redact />
       <button type="button" className="secondary-action" onClick={addRepository}>Add repository</button>
     </div>
     <h4>Independent variable slots</h4>
